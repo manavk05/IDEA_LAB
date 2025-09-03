@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Register Project</h1>
+  <form id="projectForm" enctype="multipart/form-data">
+    <input type="text" name="studentName" placeholder="Student Name" required><br>
+    <input type="text" name="mentorName" placeholder="Mentor Name" required><br>
+    <input type="text" name="projectName" placeholder="Project Name" required><br>
+    <label>Photo: <input type="file" name="photo"></label><br>
+    <label>Report: <input type="file" name="report"></label><br>
+    <label>Video: <input type="file" name="video"></label><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById("projectForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let formData = new FormData(e.target);
+
+      let res = await fetch("http://localhost:5000/projects", {
+        method: "POST",
+        body: formData
+      });
+
+      let data = await res.json();
+      alert("Project Registered!");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

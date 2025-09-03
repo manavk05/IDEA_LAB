@@ -1,0 +1,208 @@
+/* ---------- Base ---------- */
+:root{
+  --bg-start:#f6fbff;
+  --bg-end:#f7fff9;
+  --text:#0f172a;
+  --muted:#64748b;
+  --card:#ffffff;
+  --outline:#e5e7eb;
+  --brand-1:#2563eb;
+  --brand-2:#22c55e;
+  --danger:#dc2626;
+  --shadow:0 10px 25px rgba(2,6,23,.08);
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text);
+  background: radial-gradient(1200px 700px at 20% -10%, #eef6ff 0%, transparent 60%),
+              radial-gradient(1200px 700px at 120% 10%, #e9fff0 0%, transparent 60%),
+              linear-gradient(180deg, var(--bg-start), var(--bg-end));
+  -webkit-font-smoothing:antialiased;
+  padding:24px;
+}
+
+/* Page header / top actions */
+h1{
+  margin:0 0 8px;
+  font-size: clamp(24px, 3.2vw, 36px);
+  letter-spacing:.3px;
+}
+.subtitle{
+  color:var(--muted);
+  margin:0 0 24px;
+}
+
+/* Link that looks like the blue “Register Project” button */
+a[href$="register.html"],
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 18px;
+  border-radius:999px;
+  border:1px solid transparent;
+  text-decoration:none;
+  font-weight:600;
+  transition:.15s ease-in-out;
+  cursor:pointer;
+  background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+  color:white;
+  box-shadow: var(--shadow);
+}
+a[href$="register.html"]:hover,
+.btn:hover{ transform: translateY(-1px); opacity:.95 }
+
+/* ---------- Cards / Grid ---------- */
+#projects{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap:18px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--outline);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow:var(--shadow);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.card:hover{ transform:translateY(-2px); box-shadow:0 16px 40px rgba(2,6,23,.12) }
+.card h3{
+  margin:0 0 6px;
+  font-size:18px;
+}
+.card p{ margin:4px 0; color:var(--muted) }
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:12px;
+  border:1px solid var(--outline);
+  margin-top:8px;
+}
+
+/* ---------- Forms ---------- */
+form{
+  max-width:860px;
+  margin-top:12px;
+  background:var(--card);
+  border:1px solid var(--outline);
+  border-radius:24px;
+  padding:24px;
+  box-shadow: var(--shadow);
+}
+
+input[type="text"]{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid var(--outline);
+  border-radius:12px;
+  outline:none;
+  font-size:15px;
+  transition:border-color .15s ease, box-shadow .15s ease;
+  margin:8px 0 14px;
+}
+input[type="text"]:focus{
+  border-color:var(--brand-1);
+  box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+
+/* Upload boxes (photo/report/video) */
+label{
+  display:block;
+  margin:12px 0 6px;
+  font-weight:600;
+}
+input[type="file"]{
+  width:100%;
+  padding:18px;
+  border:2px dashed #dbe3ef;
+  border-radius:16px;
+  background:#f8fafc;
+  cursor:pointer;
+}
+input[type="file"]::-webkit-file-upload-button{
+  margin-right:12px;
+  padding:8px 12px;
+  border:none;
+  border-radius:10px;
+  background:#e5efff;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* Submit button */
+button[type="submit"]{
+  margin-top:14px;
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  font-weight:700;
+  background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+  color:#fff;
+  box-shadow: var(--shadow);
+  cursor:pointer;
+  transition: transform .12s ease, opacity .12s ease;
+}
+button[type="submit"]:hover{ transform:translateY(-1px); opacity:.95 }
+
+/* ---------- Utility / Messages ---------- */
+.notice{
+  margin:24px 0;
+  padding:20px;
+  border-radius:16px;
+  border:1px solid #fee2e2;
+  background:#fff6f6;
+  color:var(--danger);
+  text-align:center;
+}
+.notice .retry{
+  margin-top:12px;
+  padding:10px 14px;
+  border:none;
+  border-radius:10px;
+  background:#fee2e2;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* ---------- Layout helpers ---------- */
+.container{
+  max-width:1100px;
+  margin:0 auto;
+}
+.row{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:16px;
+}
+@media (max-width: 720px){
+  .row{ grid-template-columns: 1fr }
+  form{ padding:18px }
+}
+
+/* Optional search bar style if you add it later */
+.search{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#fff;
+  border:1px solid var(--outline);
+  border-radius:999px;
+  padding:10px 14px;
+  box-shadow: var(--shadow);
+  max-width:680px;
+}
+.search input{
+  border:none;
+  outline:none;
+  flex:1;
+  font-size:15px;
+}
